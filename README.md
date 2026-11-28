@@ -56,6 +56,11 @@ part of a LiveView with its own state, events and messages:
   of that widget. It also finds the instance that an event names, with no
   new atom, and it can halt an action that the widget does not have.
 
+The file `priv/static/shoddy_phoenix.js` has a function for the browser.
+`keepDetailsOpen` keeps a `<details>` element open when LiveView renders the
+page again. The file `priv/static/shoddy_phoenix.d.ts` gives its types for
+TypeScript.
+
 `ShoddyPhoenix.LiveView.Events` finds a wrong event name at the compile
 time. Write each event name of a template with its macro `event/1`, as in
 `phx-click={event("save")}`. The compiler then gives a warning for a name
@@ -122,6 +127,7 @@ For one task, use a how-to guide:
 - [Do work only after a LiveView connects](docs/how-to/do-work-only-after-a-liveview-connects.md)
 - [Build a widget with lifecycle hooks](docs/how-to/build-a-widget-with-lifecycle-hooks.md)
 - [Catch mistakes at compile time](docs/how-to/catch-mistakes-at-compile-time.md)
+- [Keep a details element open](docs/how-to/keep-a-details-element-open.md)
 
 For the facts about a function or a component, read the page of its module.
 

@@ -45,3 +45,7 @@ ShoddyPhoenix has no release yet. The first release contains these changes:
   instance to the handler. It halts an event that names no instance.
 - `ShoddyPhoenix.LiveView.Events` now also reads the clauses of
   `handle_event/4`, the handler of `route_instance_events/5`.
+- Add the file `priv/static/shoddy_phoenix.js` with the function
+  `keepDetailsOpen` for the browser. The function keeps a `<details>`
+  element open when LiveView renders the page again. The file
+  `priv/static/shoddy_phoenix.d.ts` gives its types for TypeScript.

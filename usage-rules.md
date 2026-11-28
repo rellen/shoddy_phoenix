@@ -246,3 +246,18 @@ template with the macro `ShoddyPhoenix.LiveView.Events.event/1`:
 - The prefix must be a literal string, not a module attribute. Give
   `ShoddyPhoenix.LiveView.Events.event_prefix/0` to `route_events/4`, so the
   name occurs one time.
+
+### The browser: keepDetailsOpen
+
+The file `priv/static/shoddy_phoenix.js` exports `keepDetailsOpen`. It keeps
+each `<details>` element open when LiveView changes the page.
+
+- Import it in `assets/js/app.js` from
+  `"shoddy_phoenix/priv/static/shoddy_phoenix.js"`, and give it to
+  `dom.onBeforeElUpdated` of `LiveSocket`.
+- Give each `<details>` element an id. Without an id, LiveView can replace
+  the element, and the element closes.
+- The function never closes an element. To close one from the server, give
+  it a new id, or call `push_navigate/2`.
+- For one element only, `phx-mounted={JS.ignore_attributes("open")}` of
+  LiveView also keeps the element open. Do not use both on one element.
