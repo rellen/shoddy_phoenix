@@ -495,3 +495,30 @@ Thus the check is an `@after_compile` callback. Elixir calls it after each
 `@before_compile` callback, and `Module.get_definition/2` still returns the
 clauses of `handle_event/3`. The order of the `use` lines then does not
 matter.
+
+## A file for the browser
+
+The open state of a `<details>` element is in the browser, and the server
+does not know it. Thus the HTML of the server alone cannot keep the
+element open. The fix must run in the browser, before LiveView changes the
+element.
+
+The file `priv/static/shoddy_phoenix.js` is plain JavaScript with no
+dependencies. Thus an application needs no build step and no package
+manager for it. esbuild finds the file in the directory `deps`, because a
+new Phoenix application gives that directory to esbuild as a path for
+imports. A project that uses TypeScript gets the types from
+`priv/static/shoddy_phoenix.d.ts`.
+
+No test runs the function in a browser, because such a test needs a new
+dependency. A test of ExUnit keeps the script and the type file together.
+
+LiveView has `Phoenix.LiveView.JS.ignore_attributes/1`, which keeps an
+attribute of one element. That function needs `phx-mounted` on each
+element, and an application can forget it on one element. One function
+for the whole page has no such gap.
+
+`keepDetailsOpen` only opens an element, and it never closes one. The
+server cannot know if a person closed the element, so the function cannot
+tell a close by the server from a render with no `open`. Thus an
+application closes the element with a new id or with a new navigation.

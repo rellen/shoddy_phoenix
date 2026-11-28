@@ -73,6 +73,7 @@ defmodule ShoddyPhoenix.MixProject do
         "docs/how-to/do-work-only-after-a-liveview-connects.md",
         "docs/how-to/build-a-widget-with-lifecycle-hooks.md",
         "docs/how-to/catch-mistakes-at-compile-time.md",
+        "docs/how-to/keep-a-details-element-open.md",
         "docs/explanation/design.md",
         "docs/development.md"
       ],
