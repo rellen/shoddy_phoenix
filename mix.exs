@@ -114,6 +114,7 @@ defmodule ShoddyPhoenix.MixProject do
       {:doctor, "~> 0.23.0", only: :dev, runtime: false},
       {:ex_check, "~> 0.16.0", only: :dev, runtime: false},
       {:ex_doc, "~> 0.40.1", only: :dev, runtime: false},
+      {:laser_beam_tia, "~> 0.3.11", only: [:dev, :test], runtime: false},
       {:mix_audit, "~> 2.1", only: [:dev, :test], runtime: false},
       {:muex, "~> 0.11", only: [:dev, :test], runtime: false},
       {:sobelow, "~> 0.14.1", only: [:dev, :test], runtime: false},
