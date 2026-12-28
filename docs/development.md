@@ -6,7 +6,7 @@ message and for prose.
 
 ## Set up the project
 
-The project uses Erlang 29.1.2 and Elixir 1.20.5. With Nix, start a shell
+The project uses Erlang 29.2.1 and Elixir 1.20.5. With Nix, start a shell
 that has Erlang 29 and Elixir 1.20:
 
 ```sh
@@ -48,6 +48,7 @@ mix format && mix check --no-retry
 - Dialyzer
 - Sobelow
 - `mix deps.audit`
+- `mix hex.audit`
 - ExDoc
 - Doctor, which examines whether each module and each public function has
   documentation and a spec

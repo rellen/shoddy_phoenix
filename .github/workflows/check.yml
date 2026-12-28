@@ -6,7 +6,8 @@
 #
 # - format: `mix format --check-formatted`
 # - lint: `mix compile --warnings-as-errors --force`, `mix credo`,
-#   `mix sobelow --exit`, `mix deps.audit`, `mix deps.unlock --check-unused`,
+#   `mix sobelow --exit`, `mix deps.audit`, `mix hex.audit`,
+#   `mix deps.unlock --check-unused`,
 #   `mix docs`, `mix doctor`, and `mix compile --no-optional-deps
 #   --warnings-as-errors` in the build directory `_build/no_optional_deps`
 # - dialyzer: `mix dialyzer`
@@ -57,7 +58,7 @@ concurrency:
 
 env:
   # The versions of `.tool-versions`.
-  OTP_VERSION: "29.1.2"
+  OTP_VERSION: "29.2.1"
   ELIXIR_VERSION: "1.20.5-otp-29"
 
 jobs:
@@ -88,6 +89,8 @@ jobs:
         run: mix sobelow --exit
       - if: ${{ !cancelled() }}
         run: mix deps.audit
+      - if: ${{ !cancelled() }}
+        run: mix hex.audit
       - if: ${{ !cancelled() }}
         run: mix deps.unlock --check-unused
       - if: ${{ !cancelled() }}
