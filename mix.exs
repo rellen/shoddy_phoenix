@@ -112,11 +112,11 @@ defmodule ShoddyPhoenix.MixProject do
       # uses ShoddyPhoenix does not get Shoddy, because it is a test dependency.
       {:shoddy, github: "rellen/shoddy", only: :test},
       {:doctor, "~> 0.23.0", only: :dev, runtime: false},
-      {:ex_check, "~> 0.16.0", only: :dev, runtime: false},
+      {:ex_check, "~> 0.17.1", only: :dev, runtime: false},
       {:ex_doc, "~> 0.40.1", only: :dev, runtime: false},
       {:mix_audit, "~> 2.1", only: [:dev, :test], runtime: false},
-      {:muex, "~> 0.11", only: [:dev, :test], runtime: false},
-      {:sobelow, "~> 0.14.1", only: [:dev, :test], runtime: false},
+      {:muex, "~> 0.14", only: [:dev, :test], runtime: false},
+      {:sobelow, "~> 0.20.0", only: [:dev, :test], runtime: false},
       {:stream_data, "~> 1.4", only: [:dev, :test], runtime: false}
     ]
   end
