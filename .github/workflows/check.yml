@@ -16,20 +16,16 @@
 # same build share one job. The formatter compiles nothing, and it stays alone,
 # so a defect of format shows in a few seconds.
 #
-# The job `mutation` runs `mix test.mutation`, and it reports the result only.
-# It never makes the workflow fail. It runs only after the job `test`
-# succeeds. Muex runs no baseline test in a project that is not an umbrella
-# project. Thus, if the tests fail with no mutation, muex reports each mutant
-# as killed and gives a score of 100%. The job `test` stops that false score.
+# The workflow `mutation.yml` runs `mix test.mutation` one time each week. That
+# run takes too much time for each pull request.
 #
 # The job `tutorials` runs the code of each tutorial in `docs/tutorials` with
 # `.github/scripts/run_tutorials.exs`. `mix check` does not run it, because it
 # needs the network and some minutes. A tutorial is one script for
 # `Mix.install/2`, and the job runs it against the code of the commit.
 #
-# The job `all` needs each job except `mutation` and `pages`, and it fails when
-# one of them does not succeed. Use the name of that job in a branch protection
-# rule.
+# The job `all` needs each job except `pages`, and it fails when one of them
+# does not succeed. Use the name of that job in a branch protection rule.
 #
 # After a push to main, the job `pages` puts the site of `mix docs` on GitHub
 # Pages, at https://rellen.github.io/shoddy_phoenix/. The job `lint` makes the
@@ -126,73 +122,6 @@ jobs:
         with:
           cache: test
       - run: mix test
-
-  # This job never fails:
-  #
-  # - The alias gives --fail-at 0, so a low score does not make it fail.
-  # - The step that runs muex has continue-on-error and a time limit. Thus a
-  #   crash or a timeout of muex does not make the job fail.
-  # - The summary script always exits with the status 0.
-  #
-  # The summary of the job shows the results. Each mutant that survives gets a
-  # warning annotation on its line of code.
-  #
-  # For a pull request, the job also posts the summary as a comment. The job
-  # keeps one comment for each pull request, and each run replaces the text
-  # of that comment. The comment names its commit, because a failed job
-  # `test` skips this job and leaves the comment of an earlier commit. A
-  # pull request from a fork gets a token that cannot write, so that step
-  # has continue-on-error. This job is the only job that can write to a pull
-  # request.
-  mutation:
-    name: mutation (report only)
-    needs: [test]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: write
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup-elixir
-        with:
-          cache: mutation
-      - name: Run muex
-        continue-on-error: true
-        timeout-minutes: 15
-        run: mix test.mutation --format json --output _build/muex-report.json
-      - name: Write the summary
-        if: always()
-        run: elixir .github/scripts/muex_summary.exs _build/muex-report.json _build/muex-summary.md
-      - name: Post the summary on the pull request
-        if: always() && github.event_name == 'pull_request'
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR: ${{ github.event.pull_request.number }}
-          SHA: ${{ github.event.pull_request.head.sha }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          marker="<!-- muex-report -->"
-          body="${marker}
-          $(cat _build/muex-summary.md)
-
-          This comment shows the result for commit ${SHA}. [The run](${RUN_URL}) has the full report."
-          id=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" --paginate \
-            --jq ".[] | select(.body | startswith(\"${marker}\")) | .id" | head -n 1)
-          if [ -n "$id" ]; then
-            gh api --method PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${id}" -f body="$body" > /dev/null
-            echo "The job replaced the text of the comment ${id}."
-          else
-            gh api --method POST "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" -f body="$body" > /dev/null
-            echo "The job posted a new comment."
-          fi
-      - name: Keep the report
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: muex-report
-          path: _build/muex-report.json
-          if-no-files-found: ignore
 
   # This job needs no build of the project, so it does not use the setup of
   # the other jobs. The cache keeps the dependencies of the scripts.
