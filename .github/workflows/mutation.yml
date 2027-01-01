@@ -1,0 +1,61 @@
+# This workflow runs `mix test.mutation` one time each week. It does not run for
+# a pull request, because a run takes too much time. To run it at another time,
+# use the button "Run workflow" on the page of the workflow.
+#
+# The summary of the run shows the result. Each mutant that survives gets a
+# warning annotation on its line of code.
+#
+# A mutant that survives does not make the workflow fail, because the alias
+# gives `--fail-at 0`. A failed test, a crash of muex or a timeout makes the
+# workflow fail.
+#
+# The step `mix test` must come before muex. Muex runs no baseline test in a
+# project that is not an umbrella project. Thus, if the tests fail with no
+# mutation, muex reports each mutant as killed and gives a score of 100%. The
+# step `mix test` stops that false score.
+
+name: mutation
+
+on:
+  schedule:
+    # Each Monday at 03:17 UTC.
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mutation-${{ github.ref }}
+
+jobs:
+  mutation:
+    name: mutation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # The action setup-elixir reads these two variables.
+      - name: Read the versions of .tool-versions
+        run: |
+          awk '$1 == "erlang" { print "OTP_VERSION=" $2 } $1 == "elixir" { print "ELIXIR_VERSION=" $2 }' \
+            .tool-versions >> "$GITHUB_ENV"
+      # The cache is the cache of the job `test` of `check.yml`. GitHub deletes a
+      # cache that no run reads for 7 days, so a cache of this workflow alone
+      # can be absent at the next run.
+      - uses: ./.github/actions/setup-elixir
+        with:
+          cache: test
+      - run: mix test
+      - name: Run muex
+        timeout-minutes: 30
+        run: mix test.mutation --format json --output _build/muex-report.json
+      - name: Write the summary
+        if: ${{ !cancelled() }}
+        run: elixir .github/scripts/muex_summary.exs _build/muex-report.json
+      - name: Keep the report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: muex-report
+          path: _build/muex-report.json
+          if-no-files-found: ignore

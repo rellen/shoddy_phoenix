@@ -198,8 +198,10 @@ To run one tutorial, give its path as the argument.
 request and for each push to `main`. The comment at the start of that file
 tells which job runs each tool.
 
-The job `mutation` runs `mix test.mutation`, and it posts the result as a
-comment on the pull request. It never makes the workflow fail.
+`.github/workflows/mutation.yml` runs `mix test.mutation` one time each week.
+A person can also start it on the page "Actions" of the repository. The
+summary of the run shows the result. A mutant that survives does not make the
+workflow fail.
 
 After a push to `main`, the job `pages` puts the site of `mix docs` on
 https://rellen.github.io/shoddy_phoenix/. It runs only when each check

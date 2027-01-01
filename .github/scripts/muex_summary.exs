@@ -1,19 +1,13 @@
 # This script reads the JSON report of muex and writes a summary for GitHub
 # Actions. It also writes a warning annotation for each mutant that survives.
-# The script always exits with the status 0, so it cannot make a check fail.
+# The script always exits with the status 0, so it cannot make the workflow fail.
 #
-# The first argument is the path of the report. An optional second argument
-# is the path of a file. The script writes the same summary into that file,
-# and the workflow posts that file as a comment on the pull request.
+# The first argument is the path of the report.
 
 defmodule MuexSummary do
   @moduledoc false
 
-  def run([path]), do: run([path, nil])
-
-  def run([path, copy]) do
-    Process.put(:copy, copy)
-
+  def run([path]) do
     case File.read(path) do
       {:ok, json} -> report(JSON.decode!(json))
       {:error, _reason} -> no_report()
@@ -26,7 +20,7 @@ defmodule MuexSummary do
     write_summary("""
     ## Mutation testing
 
-    This check reports the result only. It does not make a check fail.
+    A mutant that survives does not make the workflow fail.
 
     | Result | Count |
     |---|---|
@@ -88,11 +82,6 @@ defmodule MuexSummary do
     case System.get_env("GITHUB_STEP_SUMMARY") do
       nil -> IO.write(text)
       file -> File.write!(file, text, [:append])
-    end
-
-    case Process.get(:copy) do
-      nil -> :ok
-      copy -> File.write!(copy, text)
     end
   end
 

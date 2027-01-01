@@ -159,15 +159,13 @@ https://github.com/rellen/shoddy. Obey these rules for each new function:
 - The workflow `.github/workflows/check.yml` runs each tool of `mix check` for
   each pull request, in separate jobs. A defect that one tool finds makes the
   check fail.
-- The job `mutation` of that workflow runs `mix test.mutation` after the
-  tests succeed. That job reports the result, and it never makes a check fail.
-  It puts a warning on the line of each mutant that survives.
-- For a pull request, the job `mutation` also posts its summary as a comment.
-  The job keeps one comment for each pull request, and each run replaces its
-  text. The comment names the commit that it describes.
-- The workflow has its own copy of the versions of `.tool-versions`. Change
-  the versions in `.tool-versions`, `devenv.nix` and the workflow together.
-- After a push to `main`, the job `pages` of that workflow puts the site of
+- The workflow `.github/workflows/mutation.yml` runs `mix test.mutation` one
+  time each week, and not for a pull request. It puts a warning on the line of
+  each mutant that survives. Such a mutant does not make the workflow fail.
+- The workflow `check.yml` has its own copy of the versions of
+  `.tool-versions`. Change the versions in `.tool-versions`, `devenv.nix` and
+  that workflow together.
+- After a push to `main`, the job `pages` of `check.yml` puts the site of
   `mix docs` on GitHub Pages. The job runs only when each check succeeded.
 - The documents in `docs` follow Diátaxis. Put a new document into the
   directory of its type, and add it to `mix.exs` and `README.md`.

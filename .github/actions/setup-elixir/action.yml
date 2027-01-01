@@ -1,9 +1,11 @@
-# The setup of each Elixir job of `.github/workflows/check.yml`: Erlang and
-# Elixir of `.tool-versions`, the cache of the dependencies and of the build,
-# and `mix deps.get`.
+# The setup of each Elixir job of the workflows: Erlang and Elixir of
+# `.tool-versions`, the cache of the dependencies and of the build, and
+# `mix deps.get`.
 #
-# Each job gives its own name to the cache. A job that compiles nothing, such
-# as the formatter, then does not save a cache with no build for the other jobs.
+# Each job of `check.yml` gives its own name to the cache. A job that compiles
+# nothing, such as the formatter, then does not save a cache with no build for
+# the other jobs.
+# The workflow `mutation.yml` uses the cache of the job `test`.
 #
 # The key holds the commit, so each run saves the build of its commit, and the
 # next run compiles only the files that changed after it. A run with no cache
