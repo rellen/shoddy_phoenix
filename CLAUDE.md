@@ -80,8 +80,9 @@ https://github.com/rellen/shoddy. Obey these rules for each new function:
   operates on the socket of a LiveView through a LiveView in `test/support`,
   with `Phoenix.LiveViewTest.live/2`. Give each claim of a `@doc` or a
   `@moduledoc` a test.
-- If a change adds a public function, or changes the correct use of one,
-  update `usage-rules.md`. Start each heading of that file at level 3.
+- If an AI agent can use a new function incorrectly, add one rule to
+  `usage-rules.md`. Keep that file short. Start each heading of that file at
+  level 3, and do not give the file a title.
 - In a test file, and in a module of `test/support` that exists only for the
   tests, return a tagged tuple with `Shoddy.Tagging`. A module that is the
   example of a document keeps the tuple of the document.

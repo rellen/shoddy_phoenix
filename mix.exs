@@ -74,13 +74,14 @@ defmodule ShoddyPhoenix.MixProject do
         "docs/how-to/build-a-widget-with-lifecycle-hooks.md",
         "docs/how-to/catch-mistakes-at-compile-time.md",
         "docs/how-to/keep-a-details-element-open.md",
+        {"usage-rules.md", title: "Usage rules"},
         "docs/explanation/design.md",
         "docs/development.md"
       ],
       groups_for_extras: [
         Tutorials: ~r"docs/tutorials/",
         "How-to guides": ~r"docs/how-to/",
-        Reference: ~r"docs/reference/",
+        Reference: [~r"docs/reference/", "usage-rules.md"],
         Explanation: ~r"docs/explanation/",
         Development: ["docs/development.md"]
       ],
