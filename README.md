@@ -131,6 +131,11 @@ For one task, use a how-to guide:
 
 For the facts about a function or a component, read the page of its module.
 
+For the rules that an AI agent must obey, read the reference:
+
+- [Usage rules for ShoddyPhoenix](usage-rules.md), a short list of rules for
+  an AI agent that writes code with the library
+
 For the reasons behind the design, read the explanation:
 
 - [The design of ShoddyPhoenix](docs/explanation/design.md)
